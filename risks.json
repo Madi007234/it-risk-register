@@ -1,0 +1,11 @@
+[
+  {
+    "id": "R01",
+    "name": "Service availability",
+    "likelihood": 4,
+    "impact": 5,
+    "residual_likelihood": 2,
+    "residual_impact": 4,
+    "control": "Backups and failover"
+  }
+]
