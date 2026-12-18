@@ -1,6 +1,6 @@
 [project]
 name = "it-risk-register"
-version = "0.2.0"
+version = "0.3.0"
 description = "Prioritized governance risk register with control traceability."
 requires-python = ">=3.10"
 [tool.setuptools.packages.find]

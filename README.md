@@ -1,99 +1,59 @@
 # IT Risk Register
 
-Prioritized governance risk register with control traceability.
+Rank IT risks by residual likelihood and impact, flag missing ownership or overdue reviews, and see upcoming review dates in one place.
 
-**Python 3.10+ · No runtime dependencies · Offline-first · JSON / CSV / Markdown / HTML**
+Python 3.10 or newer. No `pip install` step or external services are needed.
 
-## Why use it?
+## Run it
 
-Score inherent and residual risks, classify treatment priority, check ownership and overdue reviews, and compute a summary for management.
+Clone the repository or select **Code > Download ZIP** on GitHub and extract it. Open the directory containing `app.py`. If using Git, run:
 
-## Quick start
-
-```bash
+```text
 git clone https://github.com/Madi007234/it-risk-register.git
 cd it-risk-register
-python app.py examples/sample.json
-python app.py examples/sample.json --format html --output report.html
 ```
 
-Open `report.html` in any browser. The report includes summary metrics and a searchable table; it requires no server or JavaScript libraries.
+**Windows, PowerShell**
 
-## Example input
-
-```json
-{
-  "as_of": "2026-12-18",
-  "risks": [
-    {
-      "id": "R01",
-      "title": "Service outage",
-      "asset": "API",
-      "owner": "Platform team",
-      "likelihood": 4,
-      "impact": 5,
-      "residual_likelihood": 2,
-      "residual_impact": 4,
-      "control": "Tested restore runbook",
-      "treatment": "mitigate",
-      "review_date": "2026-12-10"
-    },
-    {
-      "id": "R02",
-      "title": "Unreviewed access",
-      "asset": "Directory",
-      "owner": "Security team",
-      "likelihood": 3,
-      "impact": 4,
-      "residual_likelihood": 2,
-      "residual_impact": 3,
-      "control": "Access review",
-      "treatment": "mitigate",
-      "review_date": "2027-01-15"
-    }
-  ]
-}
+```powershell
+py -3 --version
+py -3 app.py examples/sample.json
+py -3 app.py examples/sample.json --format html --output report.html
+py -3 -m unittest discover -s tests -v
 ```
 
-## CLI reference
+If `py` is unavailable but `python --version` shows Python 3.10 or newer, use `python` in place of `py -3`.
 
-| Option | Purpose |
-| --- | --- |
-| `FILE` | JSON input with the structure shown above |
-| `--format json\|csv\|markdown\|html` | Select format (default JSON) |
-| `--output PATH` | Write locally instead of printing |
-| `--strict` | Exit 2 when actionable findings exist; invalid input exits 1 |
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A[JSON input] --> B[Domain validation]
-    B --> C[Analysis engine]
-    C --> D[Structured result]
-    D --> E[JSON / CSV / Markdown / HTML]
-```
-
-`app.py` handles arguments, `it_risk_register/engine.py` owns domain rules, `reporting.py` renders results, and `tests/` exercises correctness and failure cases.
-
-## Example report
-
-[Open the generated demonstration report](examples/demo.html) (download and open locally). All example data is synthetic.
-
-## Development
+**Linux and macOS, Terminal**
 
 ```bash
-python -m unittest discover -s tests -v
+python3 --version
+python3 app.py examples/sample.json
+python3 app.py examples/sample.json --format html --output report.html
+python3 -m unittest discover -s tests -v
 ```
 
-## Assumptions and limitations
+Open `report.html` directly in a browser. For the other exports, use `--format csv` or `--format markdown`. Without `--output`, the program prints the report. With `--strict`, it exits 2 for actionable findings. Invalid input exits 1.
 
-Scoring thresholds are example organizational defaults, not regulatory guidance. Formal risk acceptance requires the responsible authority.
+## Try the sample
 
-## Contributing
+Set `review_window_days` to an integer from 0 to 365 (default 30). The JSON `review_queue` includes overdue items, today's reviews and reviews within the window. It sorts by review date, then highest residual risk and ID. The example shows `R01` overdue by 8 days and `R02` due in 28 days. The report table shows every review status in every export format. Upcoming reviews alone do not change the strict exit code.
 
-Open an issue describing a reproducible example, expected result, and actual result. Add a test for domain changes; never include credentials or private data.
+See [sample input](examples/sample.json) and [example HTML output](examples/demo.html). To use your own data, copy the sample JSON and edit the copy.
 
-## Project status
+## Limits
 
-Version 0.2.0 is an educational, AI-assisted portfolio prototype. It is not a certified or production-grade product. Test on representative inputs before use.
+Scores and thresholds are example defaults. The report helps prepare a review, but does not approve risk acceptance or replace the responsible owner.
+
+## Запуск на русском
+
+Регистр ранжирует ИТ-риски по остаточной вероятности и влиянию, отмечает просроченные пересмотры и отсутствие владельца или контроля.
+
+1. Установи Python 3.10 или новее. Скачай репозиторий через **Code > Download ZIP**, распакуй его и открой терминал в папке с `app.py`.
+2. В Windows выполни `py -3 app.py examples/sample.json`. В Linux и macOS выполни `python3 app.py examples/sample.json`.
+3. Для отчёта в браузере допиши `--format html --output report.html` и открой файл `report.html`. Интернет и отдельный сервер не нужны.
+4. Для тестов в Windows выполни `py -3 -m unittest discover -s tests -v`. В Linux и macOS выполни `python3 -m unittest discover -s tests -v`.
+
+Поле `review_window_days` задаёт горизонт от 0 до 365 дней. По умолчанию 30 дней. Очередь `review_queue` в JSON включает просроченные и ближайшие пересмотры, сначала по дате, затем по остаточному риску. В примере `R01` просрочен на 8 дней, а пересмотр `R02` предстоит через 28 дней.
+
+Шкала и пороги учебные. Решение о принятии риска остаётся за ответственным лицом.
