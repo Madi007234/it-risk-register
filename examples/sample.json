@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-18",
+  "risks": [
+    {
+      "id": "R01",
+      "title": "Service outage",
+      "asset": "API",
+      "owner": "Platform team",
+      "likelihood": 4,
+      "impact": 5,
+      "residual_likelihood": 2,
+      "residual_impact": 4,
+      "control": "Tested restore runbook",
+      "treatment": "mitigate",
+      "review_date": "2026-12-10"
+    },
+    {
+      "id": "R02",
+      "title": "Unreviewed access",
+      "asset": "Directory",
+      "owner": "Security team",
+      "likelihood": 3,
+      "impact": 4,
+      "residual_likelihood": 2,
+      "residual_impact": 3,
+      "control": "Access review",
+      "treatment": "mitigate",
+      "review_date": "2027-01-15"
+    }
+  ]
+}
